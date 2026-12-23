@@ -33,13 +33,13 @@ jobs:
         key: cargo-${{ hashFiles('**/Cargo.lock') }}
 
     - name: Install Rust toolchain
-      uses: actions-rust-lang/setup-rust-toolchain@ecabd13d1c56bd1345c230e542e9144811ad706f # v2.0.0
+      uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
       with:
         target: ${{ matrix.target }}
 
     - name: Install cross-compilation tools
       if: matrix.target != 'x86_64-unknown-linux-gnu'
-      uses: taiki-e/setup-cross-toolchain-action@12b7ad4acfa95a1476779d6c06699b96ec1691f8 # v1.42.0
+      uses: taiki-e/setup-cross-toolchain-action@2c4f1f98ffaee85d11b5409fb11d468fa847abf2 # v1.45.0
       with:
         target: ${{ matrix.target }}
 
